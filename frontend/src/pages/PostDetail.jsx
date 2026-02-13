@@ -66,7 +66,7 @@ export default function PostDetail() {
 
   const authorName = post.author?.first_name || post.author?.username;
   const avatar = post.author?.profile?.avatar
-    ? `http://127.0.0.1:8000${post.author.profile.avatar}`
+    ? (post.author.profile.avatar.startsWith('http') ? post.author.profile.avatar : `http://127.0.0.1:8000${post.author.profile.avatar}`)
     : `https://ui-avatars.com/api/?name=${post.author?.username}&background=8b5cf6&color=fff&size=96`;
 
   return (
@@ -115,7 +115,7 @@ export default function PostDetail() {
         </header>
         {post.cover_image && (
           <div className="post-cover">
-            <img src={`http://127.0.0.1:8000${post.cover_image}`} alt="" />
+            <img src={post.cover_image.startsWith('http') ? post.cover_image : `http://127.0.0.1:8000${post.cover_image}`} alt="" />
           </div>
         )}
         <div

@@ -62,14 +62,14 @@ export default function Write() {
       };
       if (isEdit) {
         await posts.update(slug, payload);
-        setSuccess('Post updated! Redirecting to the live page…');
+        setSuccess('Post updated! Redirecting to blog feed…');
         setRedirecting(true);
-        setTimeout(() => navigate(`/post/${slug}`), 1200);
+        setTimeout(() => navigate('/blog'), 1200);
       } else {
         const created = await posts.create(payload);
-        setSuccess('Post published! Redirecting to preview…');
+        setSuccess('Post published! Redirecting to blog feed…');
         setRedirecting(true);
-        setTimeout(() => navigate(`/post/${created.slug}`), 1200);
+        setTimeout(() => navigate('/blog'), 1200);
       }
     } catch (err) {
       setError(err.response?.data?.detail || 'Failed to save');
